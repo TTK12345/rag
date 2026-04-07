@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RAG Workspace</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="workspace">
+      <header class="hero">
+        <div>
+          <h1>RAG Workspace</h1>
+          <p>Industrial-style PDF RAG console for indexing, retrieval, and grounded QA.</p>
+        </div>
+        <div class="chip">Vector Persistence: Chroma + SQLite</div>
+      </header>
+
+      <section class="metrics-grid">
+        <article class="metric-card">
+          <span>Total Documents</span>
+          <strong id="metric-total-docs">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Indexed Documents</span>
+          <strong id="metric-indexed-docs">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Total Chunks</span>
+          <strong id="metric-total-chunks">0</strong>
+        </article>
+        <article class="metric-card">
+          <span>Selected Scope</span>
+          <strong id="metric-selected-docs">0</strong>
+        </article>
+      </section>
+
+      <p id="upload-result" class="status-banner" role="status" aria-live="polite"></p>
+
+      <section class="main-grid">
+        <div class="column">
+          <section class="card">
+            <h2>Upload PDF</h2>
+            <p class="hint">Upload files to create document assets for indexing.</p>
+            <div class="row">
+              <input id="pdf-file-input" type="file" accept=".pdf,application/pdf" />
+              <button id="upload-btn">Upload</button>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="row between">
+              <h2>Document Assets</h2>
+              <button id="refresh-docs-btn" class="ghost">Refresh</button>
+            </div>
+            <p class="hint">
+              Only indexed documents can be selected for retrieval. Indexed files are persisted and
+              do not require repeated indexing.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Select</th>
+                    <th>Filename</th>
+                    <th>Status</th>
+                    <th>Chunks</th>
+                    <th>Updated</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="documents-body"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <div class="column">
+          <section class="card">
+            <div class="row between">
+              <h2>Ask Your RAG</h2>
+              <span class="hint" id="selected-summary">0 indexed docs selected</span>
+            </div>
+            <textarea
+              id="question-input"
+              rows="5"
+              placeholder="Ask a question in English or Chinese..."
+            ></textarea>
+            <div class="row between">
+              <label class="check-label">
+                <input id="debug-checkbox" type="checkbox" />
+                Return retrieval debug
+              </label>
+              <button id="ask-btn">Ask</button>
+            </div>
+            <h3>Answer</h3>
+            <div id="answer-output" class="output answer-output" aria-live="polite"></div>
+            <h3>References</h3>
+            <ul id="citations-output" class="citations"></ul>
+            <details>
+              <summary>Debug Payload</summary>
+              <pre id="debug-output" class="output"></pre>
+            </details>
+          </section>
+
+          <section class="card">
+            <h2>Chunk Inspector</h2>
+            <p class="hint">Click "View chunks" in the document table to inspect indexed chunks.</p>
+            <pre id="chunks-output" class="output"></pre>
+          </section>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>

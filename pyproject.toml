@@ -1,0 +1,32 @@
+[project]
+name = "pdf-rag-qwen-langgraph"
+version = "0.1.0"
+description = "Multilingual PDF RAG service with Qwen, LangChain, and LangGraph."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi",
+  "uvicorn[standard]",
+  "python-multipart",
+  "pydantic",
+  "pydantic-settings",
+  "langchain",
+  "langgraph",
+  "langchain-community",
+  "langchain-openai",
+  "langchain-text-splitters",
+  "chromadb",
+  "rank-bm25",
+  "dashscope",
+  "pypdf",
+  "numpy",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
