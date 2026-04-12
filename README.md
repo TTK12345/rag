@@ -69,3 +69,8 @@ uv run uvicorn src.api.main:app --reload
 - Indexed files are persisted in the vector store and shown as `Indexed` in the UI.
 - Retrieval thresholds and chunk parameters are configurable through environment variables.
 - Sparse retrieval now includes lightweight CJK tokenization so Chinese PDF/QA flows work without an extra tokenizer package.
+
+## Notes
+
+<img width="2940" height="2136" alt="demo" src="https://github.com/user-attachments/assets/e780f9e6-375a-4c51-be6f-3bbda65de11f" />
+
